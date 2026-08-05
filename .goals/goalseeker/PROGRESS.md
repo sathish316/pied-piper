@@ -61,6 +61,8 @@ the current live backlog contains 20.
 - PSP-111 (Reverse OpenSpec) was marked Done in Linear on 2026-08-05 and removed from the open foundation theme.
 - PSP-190 and PSP-191 were tagged `playbook` in Linear and moved from foundation to the workflow/playbooks theme.
 - The user indicated that automated subagent generation and skills outrank foundation; Agent authoring & skills is now the first-theme recommendation.
+- Stack sprint PRs in execution order; the user will merge PR #16 and its
+  dependent PRs together.
 
 ### Not verified
 
