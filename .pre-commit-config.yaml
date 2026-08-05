@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: gofmt
+        name: gofmt staged Go files
+        entry: gofmt -w
+        language: system
+        types: [go]
+
+  - repo: https://github.com/golangci/golangci-lint
+    rev: v2.8.0
+    hooks:
+      - id: golangci-lint
+      - id: golangci-lint-config-verify

@@ -74,8 +74,7 @@ the current live backlog contains 20.
 
 ### Next
 
-- Review `openspec/changes/psp-112-ci` in Plannotator. Do not implement until
-  approved.
+- Publish PSP-185 as a stacked PR targeting `feature/PSP-112-ci`.
 
 ## PSP-112 — planning (2026-08-05)
 
@@ -96,3 +95,20 @@ the current live backlog contains 20.
   `feature/PSP-112-ci`, applied `goalseeker`, posted the required PR comment, and
   linked the PR plus review decisions in Linear.
 - GitHub-hosted `validate` passes. Open goalseeker PR count is 1/7.
+
+## PSP-185 — implementation (2026-08-05)
+
+- Plannotator approved the concise `psp-185-precommit-hook` OpenSpec.
+- Moved PSP-185 to In Progress in Linear and implemented on
+  `feature/PSP-185-precommit-hook`.
+- Added staged-file `gofmt`, changed-code golangci-lint, config verification,
+  and contributor instructions; pinned v2.8.0 for Go 1.24 compatibility.
+- Isolated tests proved clean-pass, formatter-mutation failure, and new-lint
+  failure without surfacing 26 legacy findings.
+- `go test ./...`, `go vet ./...`, `go build ./...`, strict OpenSpec validation,
+  and the configured code review pass.
+
+### Next
+
+- Publish PSP-185 as a stacked goalseeker PR against
+  `feature/PSP-112-ci`; the user will merge the stack together.
