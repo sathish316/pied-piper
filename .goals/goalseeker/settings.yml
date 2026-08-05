@@ -1,0 +1,99 @@
+# goalseeker settings — sathish316/pied-piper
+#
+# Copy to settings.yml and edit. settings.yml can be checked in if it does not have any confidential data.
+# Each block maps to a setting category in GOAL.md.
+
+# Issue tracker
+issue_tracker:
+  # linear -> Linear MCP | jira -> Atlassian MCP | github -> GH CLI
+  provider: linear
+
+  # Applied to issue titles and descriptions. Empty or null disables text search.
+  issue_search_filter: null
+  # Linear issue labels to include. Empty means no label restriction.
+  issue_tag_filter: [pied-piper]
+
+  linear:
+    # Team-scoped issues NOT assigned to any project are selected.
+    team: Sideprojects
+    # Project-scoped issues are selected.
+    # If both team and project are set, both kinds of issues are selected.
+    project: Coding orchestration frameworks
+
+# Max issues per sprint
+sprint:
+  max_issues: 7
+
+  # Sprint naming strategy — cycle A-Z using one theme, recorded here.
+  naming:
+    # Pick a theme you will enjoy seeing for 26 sprints: cocktails, chocolates,
+    # movies, mountains. The agent proposes one if this is blank.
+    theme: mountains
+    # Names already used, in order. Next sprint takes the next unused letter.
+    sequence: {}
+    next_letter: A
+
+# Issue selection strategy
+issue_selection:
+  # Categorize issues into themes, topo-sort the themes, then topo-sort issues
+  # within each theme. Present the top K to the user for feedback/re-ordering.
+  group_by_theme: true
+  order: topological
+  # Ask the user which themes are high priority when the top K is ambiguous.
+  ask_user_on_ambiguity: true
+  # Always present the proposed sprint before any code is written.
+  confirm_with_user: true
+
+# Issue gating strategy
+issue_gating:
+  # Never work issues directly out of the tracker — materialize a sprint dir first.
+  sprint_dir: .goals/goalseeker/data/sprints/{sprint-name}
+  # Single file listing the issues and their dependency order.
+  plan_file: SPRINT.md
+  require_user_confirmation: true
+
+# Code design / planning strategy
+# none      - the issue title is enough to implement
+# openspec  - `openspec propose` a plan, get it reviewed before implementing
+# planmode  - use the agent's plan mode, get it reviewed before implementing
+# An issue description may override this per issue.
+planning:
+  strategy: openspec
+  # md_file -> write the plan into the sprint dir | pr -> open a plan-only PR
+  plan_artifact: md_file
+  # Review every OpenSpec artifact with Plannotator before implementation.
+  review_strategy: plannotator
+  review_stage: before_implementation
+  require_user_review: true
+
+# Code repo, gating, branching
+code:
+  # Github is the only supported VCS. Use GH CLI.
+  repo_manager: github
+  repo: sathish316/pied-piper
+  base_branch: main
+
+  # PR -> one PR per issue against main
+  # StackedPR -> stacked PRs following the sprint dependency order
+  gating_strategy: PR
+
+  # feature-branch -> a branch per issue | worktree -> a git worktree per issue
+  branching_strategy: feature-branch
+  branch_pattern: feature/{issue-key}-{slug}
+  # worktree_dir: ../worktrees/{issue-key}
+
+  # Review applied to each implementation before the PR is opened.
+  review:
+    enabled: true
+    strategy: code-review     # skill/command to run, or `none`
+
+# PR constraints — the loop stops when a hard limit is hit.
+pull_requests:
+  tag: goalseeker             # label applied to every PR goalseeker opens
+  # Max open goalseeker PRs. On reaching this, stop and wait for a human.
+  max_open: 7
+  # Soft cap on changed lines per PR; split the work if exceeded.
+  max_lines: 500
+  draft: false
+  # After each PR, offer the user async review and moving to the next issue.
+  offer_async_review: true
