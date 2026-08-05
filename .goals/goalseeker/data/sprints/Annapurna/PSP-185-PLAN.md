@@ -1,6 +1,6 @@
 # PSP-185 — Go pre-commit quality
 
-Status: **Approved, implemented, and reviewed; stacking on PSP-112**
+Status: **PR #17 open; stacked on PSP-112 PR #16**
 
 OpenSpec change: [`openspec/changes/psp-185-precommit-hook`](../../../../../openspec/changes/psp-185-precommit-hook)
 

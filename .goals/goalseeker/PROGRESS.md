@@ -76,7 +76,8 @@ the current live backlog contains 20.
 
 ### Next
 
-- Publish PSP-185 as a stacked PR targeting `feature/PSP-112-ci`.
+- Revise PSP-110's OpenSpec from Plannotator feedback and confirm the skills
+  to symlink.
 
 ## PSP-112 — planning (2026-08-05)
 
@@ -109,8 +110,12 @@ the current live backlog contains 20.
   failure without surfacing 26 legacy findings.
 - `go test ./...`, `go vet ./...`, `go build ./...`, strict OpenSpec validation,
   and the configured code review pass.
+- Rebased onto `feature/PSP-112-ci` and switched the sprint setting to
+  `StackedPR` at the user's direction.
+- Opened [PR #17](https://github.com/sathish316/pied-piper/pull/17), applied
+  `goalseeker`, posted the required PR comment, and linked the branch, base,
+  decisions, and verification in Linear.
 
 ### Next
 
-- Publish PSP-185 as a stacked goalseeker PR against
-  `feature/PSP-112-ci`; the user will merge the stack together.
+- Review PRs #16 and #17 asynchronously while PSP-110 planning is revised.
