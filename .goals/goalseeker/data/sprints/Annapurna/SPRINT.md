@@ -1,6 +1,6 @@
 # Sprint Annapurna — Delivery foundation
 
-Status: **Confirmed; PSP-112 PR preparation in progress**
+Status: **Confirmed; PSP-112 PR #16 open and green**
 Letter: A (reserved)
 Naming theme: mountains
 Updated: 2026-08-05

@@ -1,6 +1,8 @@
 # PSP-112 — CI
 
-Status: **Approved and implemented; PR preparation in progress**
+Status: **PR #16 open; hosted CI green**
+
+PR: [#16 — ci: add Go validation workflow](https://github.com/sathish316/pied-piper/pull/16)
 
 OpenSpec change: [`openspec/changes/psp-112-ci`](../../../../../openspec/changes/psp-112-ci)
 

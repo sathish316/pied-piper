@@ -12,7 +12,7 @@
 
 ### Next
 
-- Commit PSP-112 and open its goalseeker PR.
+- Obtain the user's async-review choice for green PR #16; proceed to PSP-185 if approved.
 
 ## Setup notes
 
@@ -92,3 +92,7 @@ the current live backlog contains 20.
 - Local format, `go test ./...`, `go vet ./...`, and `go build ./...` checks pass.
 - Code review found unsafe word splitting in the first formatting command; replaced
   it with a null-delimited pipeline. Actionlint v1.7.12 now passes.
+- Opened [PR #16](https://github.com/sathish316/pied-piper/pull/16) from
+  `feature/PSP-112-ci`, applied `goalseeker`, posted the required PR comment, and
+  linked the PR plus review decisions in Linear.
+- GitHub-hosted `validate` passes. Open goalseeker PR count is 1/7.
