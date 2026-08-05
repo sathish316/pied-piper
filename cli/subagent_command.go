@@ -265,24 +265,24 @@ func getCodingAgentTarget(codingAgent string, projectDir string) (*config.Coding
 			return codingAgentTarget, nil
 		}
 	} else if codingAgent == string(config.Rovodev) {
-			rovodevCodingAgent := &config.RovodevCodingAgent{}
-			if projectDir == "" {
-				targetDir := rovodevCodingAgent.GetUserSubagentConfigDir()
-				codingAgentTarget := &config.CodingAgentConfig{
-					Target:        config.Rovodev,
-					TargetDir:     targetDir,
-					TargetDirType: config.TargetDirTypeUser,
-				}
-				return codingAgentTarget, nil
-			} else {
-				targetDir := rovodevCodingAgent.GetProjectSubagentConfigDir(projectDir)
-				codingAgentTarget := &config.CodingAgentConfig{
-					Target:        config.Rovodev,
-					TargetDir:     targetDir,
-					TargetDirType: config.TargetDirTypeProject,
-				}
-				return codingAgentTarget, nil
+		rovodevCodingAgent := &config.RovodevCodingAgent{}
+		if projectDir == "" {
+			targetDir := rovodevCodingAgent.GetUserSubagentConfigDir()
+			codingAgentTarget := &config.CodingAgentConfig{
+				Target:        config.Rovodev,
+				TargetDir:     targetDir,
+				TargetDirType: config.TargetDirTypeUser,
 			}
+			return codingAgentTarget, nil
+		} else {
+			targetDir := rovodevCodingAgent.GetProjectSubagentConfigDir(projectDir)
+			codingAgentTarget := &config.CodingAgentConfig{
+				Target:        config.Rovodev,
+				TargetDir:     targetDir,
+				TargetDirType: config.TargetDirTypeProject,
+			}
+			return codingAgentTarget, nil
+		}
 	} else {
 		return nil, fmt.Errorf("target %s is not supported", codingAgent)
 	}

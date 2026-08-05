@@ -1,11 +1,11 @@
 package transporter
 
 import (
-	"path/filepath"
 	cp "github.com/otiai10/copy"
+	"path/filepath"
 )
 
-type FileUtils struct {}
+type FileUtils struct{}
 
 func (f *FileUtils) CopyFile(srcFile, dstDir string) error {
 	return cp.Copy(srcFile, dstDir)

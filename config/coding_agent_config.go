@@ -13,8 +13,8 @@ type CodingAgent interface {
 }
 
 type CodingAgentConfig struct {
-	Target Target
-	TargetDir string
+	Target        Target
+	TargetDir     string
 	TargetDirType TargetDirType
 }
 
@@ -26,12 +26,12 @@ type Target string
 
 const (
 	ClaudeCode Target = "claude-code"
-	Rovodev Target = "rovodev"
+	Rovodev    Target = "rovodev"
 )
 
 type TargetDirType string
 
 const (
-	TargetDirTypeUser TargetDirType = "user"
+	TargetDirTypeUser    TargetDirType = "user"
 	TargetDirTypeProject TargetDirType = "project"
 )

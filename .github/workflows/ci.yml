@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.x'
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Verify formatting
+        run: |
+          git ls-files -z '*.go' | xargs -0 -r gofmt -l | tee "$RUNNER_TEMP/gofmt.out"
+          test ! -s "$RUNNER_TEMP/gofmt.out"
+
+      - name: Test
+        run: go test ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
+        run: go build ./...
