@@ -12,7 +12,7 @@
 
 ### Next
 
-- Obtain the user's first-theme choice from the expanded 21-issue tagged backlog.
+- Commit PSP-112 and open its goalseeker PR.
 
 ## Setup notes
 
@@ -34,32 +34,39 @@ body in the description.
 | #7 | PSP-184 | #13 | PSP-190 |
 | #8 | PSP-185 | #14 | PSP-191 |
 
-Verification found exactly one Linear issue for each GitHub URL. The live tagged
-backlog now contains 21 open issues.
+Verification found exactly one Linear issue for each GitHub URL. The import
+initially produced 21 open tagged issues; PSP-111 was subsequently completed, so
+the current live backlog contains 20.
 
-## Sprint Annapurna — awaiting theme choice (2026-08-05)
+## Sprint Annapurna — confirmed (2026-08-05)
 
 | Priority | Theme | Issues |
 |---:|---|---:|
-| 1 | Delivery foundation & quality automation | 5 |
-| 2 | Agent authoring & skills | 5 |
-| 3 | Workflow runtime & orchestration | 6 |
-| 4 | Release & distribution | 1 |
-| 5 | Operator UI | 1 |
+| 1 | Agent authoring & skills | 5 |
+| 2 | Delivery foundation | 3 |
+| 3 | Playbook platform & first playbooks | 5 |
+| 4 | Long-running & swarm orchestration | 3 |
+| 5 | Release & distribution | 1 |
+| 6 | Operator UI | 1 |
 | cleanup | Already-satisfied scope corrections | 2 |
 
 ### Decisions
 
-- Do not select the seven sprint issues until the user chooses the first theme.
-- Treat Linear dependency order as inferred: none of the 21 tagged issues has an explicit tracker dependency or priority.
+- The user selected Delivery foundation for this sprint; reserve `A` as
+  Annapurna and advance the next sprint letter to `B`.
+- Execute `PSP-112 → PSP-185 → PSP-110`. The first dependency is inferred;
+  PSP-110 is formally independent but follows the quality-gate chain.
+- Treat Linear dependency order as inferred: none of the 20 open tagged issues has an explicit tracker dependency or priority.
 - PSP-181 (Dream Team) and PSP-182 (license) appear already satisfied by current repository files; confirm and synchronize instead of reimplementing.
 - PSP-111 (Reverse OpenSpec) was marked Done in Linear on 2026-08-05 and removed from the open foundation theme.
+- PSP-190 and PSP-191 were tagged `playbook` in Linear and moved from foundation to the workflow/playbooks theme.
+- The user indicated that automated subagent generation and skills outrank foundation; Agent authoring & skills is now the first-theme recommendation.
 
 ### Not verified
 
-- Which theme should be worked first.
-- Overlap among PSP-186, PSP-108, and PSP-189 requires OpenSpec clarification if the agent/skills theme is selected.
-- No product code, issue status change, branch, or per-issue OpenSpec plan has started.
+- PSP-112's exact CI matrix and trigger policy require OpenSpec review.
+- PSP-110 may require child issues to fit the 500-line PR boundary.
+- No product code, issue status change, or feature branch has started.
 
 ### Bugs found by testing
 
@@ -67,4 +74,21 @@ backlog now contains 21 open issues.
 
 ### Next
 
-- After the user chooses Theme 1–5, select at most seven issues in that theme, materialize the final dependency order, and request sprint confirmation.
+- Review `openspec/changes/psp-112-ci` in Plannotator. Do not implement until
+  approved.
+
+## PSP-112 — planning (2026-08-05)
+
+- Created concise OpenSpec proposal, design, `continuous-integration` spec, and tasks.
+- Scope is one GitHub Actions workflow: Go 1.24.x; format, test, vet, and build;
+  read-only permissions.
+- Incorporated Plannotator feedback by removing superseded-run cancellation from
+  every OpenSpec artifact.
+- Excludes releases, coverage thresholds, pre-commit hooks, and multi-OS testing.
+- Plannotator approved the corrected OpenSpec.
+- Moved Linear to In Progress and started `feature/PSP-112-ci`.
+- Added the CI workflow and mechanically formatted 11 pre-existing Go files so
+  the new formatting gate passes immediately.
+- Local format, `go test ./...`, `go vet ./...`, and `go build ./...` checks pass.
+- Code review found unsafe word splitting in the first formatting command; replaced
+  it with a null-delimited pipeline. Actionlint v1.7.12 now passes.

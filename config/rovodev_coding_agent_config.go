@@ -8,7 +8,6 @@ import (
 const ROVODEV_CONFIG_DIR = ".rovodev"
 const ROVODEV_AGENTS_DIR = "subagents"
 
-
 type RovodevCodingAgent struct {
 }
 

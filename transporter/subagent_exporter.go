@@ -13,7 +13,7 @@ type SubAgentExporter interface {
 }
 
 type SubAgentExporterImpl struct {
-	TeamConfig *config.TeamConfig
+	TeamConfig  *config.TeamConfig
 	CodingAgent config.CodingAgent
 	*FileUtils
 }
@@ -43,9 +43,9 @@ func (e *SubAgentExporterImpl) ExportAllToProject(projectDir string) error {
 	subagents := e.TeamConfig.SubAgents
 	for _, subagent := range subagents {
 		claude_code_exporter := &SubAgentExporterImpl{
-			TeamConfig: e.TeamConfig,
+			TeamConfig:  e.TeamConfig,
 			CodingAgent: e.CodingAgent,
-			FileUtils: &FileUtils{},
+			FileUtils:   &FileUtils{},
 		}
 		exporter := claude_code_exporter
 		err := exporter.ExportToProject(subagent.Role, projectDir)

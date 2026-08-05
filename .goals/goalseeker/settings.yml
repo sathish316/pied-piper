@@ -30,8 +30,9 @@ sprint:
     # movies, mountains. The agent proposes one if this is blank.
     theme: mountains
     # Names already used, in order. Next sprint takes the next unused letter.
-    sequence: {}
-    next_letter: A
+    sequence:
+      A: Annapurna
+    next_letter: B
 
 # Issue selection strategy
 issue_selection:

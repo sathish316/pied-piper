@@ -2,12 +2,12 @@ package config
 
 type LLMConfig struct {
 	Provider ModelProvider
-	Model string
+	Model    string
 }
 
 type ModelProvider string
 
 const (
-	ModelProviderOpenAI ModelProvider = "openai"
+	ModelProviderOpenAI    ModelProvider = "openai"
 	ModelProviderAnthropic ModelProvider = "anthropic"
 )

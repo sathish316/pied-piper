@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-08-05
+goal: Make every proposed change automatically prove that the repository builds,
+  tests, and passes static analysis before merge.
