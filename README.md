@@ -70,6 +70,22 @@ go install github.com/sathish316/pied-piper
 pied-piper
 ```
 
+### Pre-commit checks
+
+Install [`pre-commit`](https://pre-commit.com/), then install this repository's
+hooks:
+
+```bash
+pre-commit install
+```
+
+The hooks format staged Go files and lint changed Go code. If a hook rewrites a
+file, review and stage it again before committing. Run every hook manually with:
+
+```bash
+pre-commit run --all-files
+```
+
 # Playbooks
 
 Playbooks are repeatable workflows for different kinds of long-running or repeatable or complex tasks in software engineering, that can be executed by a team of Pied-Piper SubAgents:

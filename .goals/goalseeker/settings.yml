@@ -76,7 +76,7 @@ code:
 
   # PR -> one PR per issue against main
   # StackedPR -> stacked PRs following the sprint dependency order
-  gating_strategy: PR
+  gating_strategy: StackedPR
 
   # feature-branch -> a branch per issue | worktree -> a git worktree per issue
   branching_strategy: feature-branch

@@ -61,6 +61,8 @@ the current live backlog contains 20.
 - PSP-111 (Reverse OpenSpec) was marked Done in Linear on 2026-08-05 and removed from the open foundation theme.
 - PSP-190 and PSP-191 were tagged `playbook` in Linear and moved from foundation to the workflow/playbooks theme.
 - The user indicated that automated subagent generation and skills outrank foundation; Agent authoring & skills is now the first-theme recommendation.
+- Stack sprint PRs in execution order; the user will merge PR #16 and its
+  dependent PRs together.
 
 ### Not verified
 
@@ -74,8 +76,8 @@ the current live backlog contains 20.
 
 ### Next
 
-- Review `openspec/changes/psp-112-ci` in Plannotator. Do not implement until
-  approved.
+- Revise PSP-110's OpenSpec from Plannotator feedback and confirm the skills
+  to symlink.
 
 ## PSP-112 — planning (2026-08-05)
 
@@ -96,3 +98,24 @@ the current live backlog contains 20.
   `feature/PSP-112-ci`, applied `goalseeker`, posted the required PR comment, and
   linked the PR plus review decisions in Linear.
 - GitHub-hosted `validate` passes. Open goalseeker PR count is 1/7.
+
+## PSP-185 — implementation (2026-08-05)
+
+- Plannotator approved the concise `psp-185-precommit-hook` OpenSpec.
+- Moved PSP-185 to In Progress in Linear and implemented on
+  `feature/PSP-185-precommit-hook`.
+- Added staged-file `gofmt`, changed-code golangci-lint, config verification,
+  and contributor instructions; pinned v2.8.0 for Go 1.24 compatibility.
+- Isolated tests proved clean-pass, formatter-mutation failure, and new-lint
+  failure without surfacing 26 legacy findings.
+- `go test ./...`, `go vet ./...`, `go build ./...`, strict OpenSpec validation,
+  and the configured code review pass.
+- Rebased onto `feature/PSP-112-ci` and switched the sprint setting to
+  `StackedPR` at the user's direction.
+- Opened [PR #17](https://github.com/sathish316/pied-piper/pull/17), applied
+  `goalseeker`, posted the required PR comment, and linked the branch, base,
+  decisions, and verification in Linear.
+
+### Next
+
+- Review PRs #16 and #17 asynchronously while PSP-110 planning is revised.
