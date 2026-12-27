@@ -70,6 +70,14 @@ go install github.com/sathish316/pied-piper
 pied-piper
 ```
 
+5. Install the agent skills (optional)
+
+The repo comes with PDLC, pstack, ponytail-review and OpenSpec skills for coding agents. [.agents/skills.yaml](.agents/skills.yaml) lists the ones to install, and this installs them after a clone:
+
+```bash
+.agents/install-skills.sh
+```
+
 # Playbooks
 
 Playbooks are repeatable workflows for different kinds of long-running or repeatable or complex tasks in software engineering, that can be executed by a team of Pied-Piper SubAgents:
