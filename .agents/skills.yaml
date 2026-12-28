@@ -32,7 +32,7 @@ sources:
   # OpenSpec specs from past commits.
   - name: skills
     url: https://github.com/sathish316/skills.git
-    ref: 820cae984af6d2fefa42b96d72a67168e3a1bc3d # sathish316/skills#14, 2026-12-22
+    ref: 9f81b353baa928fe11f6f7a0bc9f0884e686f7cf # main, 2026-12-28
     path: skills
     include:
       - "pdlc-*"
